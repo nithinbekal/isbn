@@ -25,6 +25,7 @@ defmodule ISBNTest do
 
   test "valid?/1 accepts valid ISBN 13 codes" do
     assert ISBN.valid?("978-0-306-40615-7")
+    assert ISBN.valid?("9781531019730")
   end
 
   test "convert_10_to_13/1 converts valid isbns" do
