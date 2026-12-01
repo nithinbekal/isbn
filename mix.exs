@@ -4,12 +4,12 @@ defmodule ISBN.Mixfile do
   def project do
     [app: :isbn,
      version: "0.1.2",
-     elixir: "~> 1.3",
+     elixir: "~> 1.16",
      build_embedded: Mix.env == :prod,
      start_permanent: Mix.env == :prod,
-     deps: deps,
+     deps: deps(),
      description: "A package to check valid ISBNs",
-     package: package,
+     package: package(),
     ]
   end
 
@@ -19,7 +19,7 @@ defmodule ISBN.Mixfile do
 
   defp deps do
     [
-      {:ex_doc, ">= 0.0.0", only: :dev},
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false},
     ]
   end
 
