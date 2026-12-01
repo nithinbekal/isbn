@@ -17,6 +17,7 @@ defmodule ISBN do
   """
   def valid?(s) when is_binary(s) do
     remove_dashes(s)
+    |> String.upcase()
     |> String.codepoints
     |> check_valid_isbn
   end
