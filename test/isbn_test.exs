@@ -14,7 +14,7 @@ defmodule ISBNTest do
 
   test "valid?/1 returns true for valid ISBN 10" do
     assert ISBN.valid?("076243631X") == true
-    assert ISBN.valid?("140003471x")
+    assert ISBN.valid?("140003471x") == true
     assert ISBN.valid?("0-306-40615-2") == true
     assert ISBN.valid?("0-590-76484-5") == true
   end
