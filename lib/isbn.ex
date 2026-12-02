@@ -37,7 +37,9 @@ defmodule ISBN do
   end
 
   @doc """
-  Converts ISBN 13 to ISBN 10.
+  Converts an ISBN-13 with a `978` prefix to ISBN-10.
+
+  Returns `{:error, :invalid_isbn}` for codes with other prefixes.
 
       iex> ISBN.convert_13_to_10("9781617292019")
       "161729201X"
@@ -96,7 +98,7 @@ defmodule ISBN do
   end
 
   defp _convert_isbn13_to_10(str) do
-    if valid_isbn13?(str) do
+    if String.starts_with?(str, "978") && valid_isbn13?(str) do
       "#{String.slice(str, 3..11)}"
       |> append_isbn10_check_digit
     else
