@@ -37,6 +37,22 @@ defmodule ISBN do
   end
 
   @doc """
+  Converts an ISBN-13 with a `978` prefix to ISBN-10.
+
+  Returns `{:error, :invalid_isbn}` for invalid input or an ISBN with another prefix.
+
+      iex> ISBN.convert_13_to_10("9781617292019")
+      "161729201X"
+
+  """
+  def convert_13_to_10(str) when is_binary(str) do
+    str
+    |> remove_dashes
+    |> _convert_isbn13_to_10
+  end
+  def convert_13_to_10(_), do: {:error, :invalid_isbn}
+
+  @doc """
   Checks if the string is a valid ISBN 10 number.
 
       iex> ISBN.valid_isbn10?("076243631-X")
@@ -80,6 +96,19 @@ defmodule ISBN do
     else
       {:error, :invalid_isbn}
     end
+  end
+
+  defp _convert_isbn13_to_10(str) do
+    if Regex.match?(~r/\A978[0-9]{10}\z/, str) && valid_isbn13?(str) do
+      "#{String.slice(str, 3..11)}"
+      |> append_isbn10_check_digit
+    else
+      {:error, :invalid_isbn}
+    end
+  end
+
+  defp append_isbn10_check_digit(s) do
+    s <> isbn10_checkdigit(String.codepoints(s))
   end
 
   defp append_isbn13_check_digit(s) do

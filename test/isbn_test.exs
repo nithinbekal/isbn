@@ -38,4 +38,23 @@ defmodule ISBNTest do
   test "convert_10_to_13/1 fails for invalid isbn" do
     assert {:error, :invalid_isbn} == ISBN.convert_10_to_13("123")
   end
+
+  test "convert_13_to_10/1 accepts hyphenated ISBNs with a 978 prefix" do
+    assert "0306406152" == ISBN.convert_13_to_10("978-0-306-40615-7")
+  end
+
+  test "convert_13_to_10/1 rejects codes without a 978 prefix" do
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("9791617292018")
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("4006381333931")
+  end
+
+  test "convert_13_to_10/1 rejects malformed input" do
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10(nil)
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("9780306A06157")
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("978030640615")
+  end
+
+  test "convert_13_to_10/1 rejects an invalid checksum" do
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("9780306406158")
+  end
 end
