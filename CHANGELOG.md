@@ -20,13 +20,13 @@
 - Fix ISBN-13 validation and conversion when the check digit is `0`.
 - Accept lowercase `x` as the ISBN-10 check digit.
 
-## v0.1.2 (2016-11-23)
+## v0.1.2
 
 ### Removed
 
 - Remove function `remove_dashes/1` that was accidentally made public
 
-## v0.1.1 (2016-11-23)
+## v0.1.1
 
 ### Added
 
