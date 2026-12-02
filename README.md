@@ -7,7 +7,7 @@ Add `isbn` to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do
-  [{:isbn, "~> 0.1.0"}]
+  [{:isbn, "~> 0.2.0"}]
 end
 ```
 
