@@ -3,7 +3,7 @@ defmodule ISBN.Mixfile do
 
   def project do
     [app: :isbn,
-     version: "0.1.2",
+     version: "0.2.0",
      elixir: "~> 1.16",
      build_embedded: Mix.env == :prod,
      start_permanent: Mix.env == :prod,
@@ -14,7 +14,7 @@ defmodule ISBN.Mixfile do
   end
 
   def application do
-    [applications: [:logger]]
+    [extra_applications: [:logger]]
   end
 
   defp deps do
