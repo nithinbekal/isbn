@@ -1,4 +1,4 @@
-name: Publish to Hex
+name: Release
 
 on:
   push:
@@ -36,3 +36,33 @@ jobs:
 
       - run: mix test
       - run: mix hex.publish --yes
+
+  github-release:
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Create GitHub Release from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes_file=$(mktemp)
+          awk -v heading="## $GITHUB_REF_NAME" '
+            $0 == heading { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > "$notes_file"
+
+          if ! grep -q '[^[:space:]]' "$notes_file"; then
+            echo "No changelog notes found for $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file "$notes_file"
