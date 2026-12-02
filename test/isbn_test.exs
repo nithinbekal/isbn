@@ -47,4 +47,14 @@ defmodule ISBNTest do
     assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("9791617292018")
     assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("4006381333931")
   end
+
+  test "convert_13_to_10/1 rejects malformed input" do
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10(nil)
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("9780306A06157")
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("978030640615")
+  end
+
+  test "convert_13_to_10/1 rejects an invalid checksum" do
+    assert {:error, :invalid_isbn} == ISBN.convert_13_to_10("9780306406158")
+  end
 end
